@@ -20,7 +20,7 @@ This repository exists to help developers create better documentation faster, an
 Before opening a new issue, please:
 
 - Check if the bug has already been reported in the  
-  [Issues](https://github.com/Username/repository-template/issues).
+  [Issues](https://github.com/Talyslan/lunoz-ai/issues).
 
 If you don’t find anything related:
 
@@ -91,5 +91,4 @@ This helps maintainers quickly understand the purpose of each change.
 - Keep things simple and practical
 - If you’re unsure about something, feel free to ask
 
-Thanks again for contributing!  
-**Repository Template**
+Thanks again for contributing!
