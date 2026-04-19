@@ -1,27 +1,32 @@
 {
-  "name": "lunoz-ai",
-  "version": "1.0.0",
-  "description": "Lunoz AI is a cutting-edge artificial intelligence platform designed to revolutionize the way businesses and individuals interact with technology. With its advanced machine learning algorithms and natural language processing capabilities, Lunoz AI offers a wide range of applications, from virtual assistants and chatbots to predictive analytics and personalized recommendations. Whether you're looking to enhance customer service, automate tasks, or gain insights from data, Lunoz AI provides the tools and resources you need to unlock the full potential of artificial intelligence.",
-  "scripts": {
-    "dev": "tsx watch src/index.ts"
-  },
-  "keywords": [],
-  "author": "Talyslan Canabarro",
-  "license": "MIT",
-  "packageManager": "pnpm@10.32.1",
-  "engines": {
-    "node": "24.x"
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@types/node": "^25.6.0",
-    "eslint": "^10.2.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-simple-import-sort": "^13.0.0",
-    "globals": "^17.5.0",
-    "prettier": "^3.8.3",
-    "tsx": "^4.21.0",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.58.2"
-  }
+    "name": "lunoz-ai",
+    "version": "1.0.0",
+    "description": "Lunoz AI is a cutting-edge artificial intelligence platform designed to revolutionize the way businesses and individuals interact with technology. With its advanced machine learning algorithms and natural language processing capabilities, Lunoz AI offers a wide range of applications, from virtual assistants and chatbots to predictive analytics and personalized recommendations. Whether you're looking to enhance customer service, automate tasks, or gain insights from data, Lunoz AI provides the tools and resources you need to unlock the full potential of artificial intelligence.",
+    "scripts": {
+        "dev": "tsx watch src/index.ts",
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit"
+    },
+    "keywords": [],
+    "author": "Talyslan Canabarro",
+    "license": "MIT",
+    "packageManager": "pnpm@10.32.1",
+    "engines": {
+        "node": "24.x"
+    },
+    "devDependencies": {
+        "@commitlint/cli": "^20.5.0",
+        "@commitlint/config-conventional": "^20.5.0",
+        "@eslint/js": "^10.0.1",
+        "@types/node": "^25.6.0",
+        "eslint": "^10.2.1",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-simple-import-sort": "^13.0.0",
+        "globals": "^17.5.0",
+        "lefthook": "^2.1.6",
+        "prettier": "^3.8.3",
+        "tsx": "^4.21.0",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.58.2"
+    }
 }

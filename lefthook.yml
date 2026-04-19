@@ -1,0 +1,12 @@
+pre-commit:
+    parallel: true
+    commands:
+        lint:
+            run: pnpm run lint
+        typecheck:
+            run: pnpm run typecheck
+
+commit-msg:
+    commands:
+        conventional-commit:
+            run: npx commitlint --edit $1
