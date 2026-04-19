@@ -1,11 +1,13 @@
 # Documentation Template
 
-![Project Banner](/docs/banner.png)
-> Replace this banner with your project banner (recommended size: 1280x640)
+![Project Banner](/public/docs/banner.png)
 
-This repository provides a **ready-to-use documentation template** to help developers start new projects with a clear, consistent, and professional structure from day one.
+Lunoz AI is a **WhatsApp-based financial assistant** that allows users to track and manage their finances through simple, natural messages.
 
-It focuses on improving documentation writing speed by offering a structured `/docs` folder and a standardized `README.md` layout that can be easily customized for any software project.
+Instead of using spreadsheets or complex apps, users can send messages like:
+
+> “spent 50 on food”
+> and have their data automatically processed, categorized, and stored.
 
 ## 📖 Summary
 
@@ -21,95 +23,74 @@ It focuses on improving documentation writing speed by offering a structured `/d
 
 ## 🎯 Objective
 
-**What is the main goal of this project?**
+Lunoz AI aims to reduce friction in financial tracking by integrating it into the user’s natural communication flow.
 
-Use this section to clearly explain:
-
-- What problem the software solves
-- Who it is for
-- What value it delivers
-
-**Guiding questions:**
-
-- What pain does this project address?
-- Who is the target user?
-- What is the expected outcome of using this software?
-
-> Keep it short and objective.
+- **Problem:** Users struggle to consistently track finances using apps or spreadsheets
+- **Target:** Young adults and professionals with income
+- **Outcome:** Fast, effortless financial tracking via WhatsApp
 
 ## 🚀 Features
 
-Provide a brief overview of the main functionalities of the project.
-
-Example:
-
-- User authentication (login, signup, password reset)
-- Persistent sessions (refresh tokens, remember me)
-- Task management:
-  - Create tasks
-  - Read
-  - Update
-  - Delete
-- Responsive interface
+- WhatsApp message processing (webhook-based)
+- AI-powered financial parsing (natural language → structured data)
+- Transaction creation (income / expense)
+- Data persistence with user isolation
+- Basic confirmation responses
+- Logging and error handling
 
 ## 💡 Why This Project Exists
 
-Explain the motivation behind the project.
+Most financial tools fail not because of missing features, but because they require effort and discipline.
 
-**Guiding questions:**
+Lunoz exists to solve this by:
 
-- Why was this project created?
-- What gap does it fill?
-- What makes it different from similar solutions?
-
-This section helps reviewers and contributors understand the context and purpose of the software.
+- Removing friction from data input
+- Using a familiar interface (WhatsApp)
+- Making financial tracking part of the user’s daily flow
 
 ## 🛠️ Tech Stack
 
-List the technologies used in the project, organized by area.
-
-### Frontend
-
-- Framework / Library
-- Language
-- State management
-- Styling solution
-
 ### Backend
 
-- Runtime
-- Framework
-- Authentication
-- APIs
+- **Runtime:** Node.js + TypeScript
+- **Framework:** Fastify
+- **ORM:** Prisma
+- **Database:** PostgreSQL (Supabase)
+- **API:** REST (Webhook-based)
+- **Testing:** Vitest
+
+---
+
+### Integrations
+
+- **WhatsApp:** Evolution API
+- **AI:** Gemini (abstracted provider)
+
+---
 
 ### DevOps
 
-- CI/CD
-- Hosting
-- Containers
-- Monitoring
-
-### UI / UX
-
-- Design system
-- Component library
-- Prototyping tools
+- **CI/CD:** GitHub Actions
+- **Deployment:** VPS with Docker
+- **Monitoring:** Sentry
 
 ## 📂 Project Architecture
 
-Briefly explain the structure of the project and the purpose of key folders and files.
+The project follows a **Modular Monolith with DDD principles**:
 
-Example:
+- `modules/` → domain-based features (finance, whatsapp, ai)
+- `shared/` → reusable utilities and errors
+- `infra/` → database, logging, external concerns
+- `config/` → environment configuration
 
-- src/ → Application source code
-- docs/ → Project documentation
-- public/ → Static assets
-- README.md → General project instructions
-- LICENSE → MIT License
+Each module may include:
 
-Explain any architectural decisions that help understand how the project is organized.
+- `domain/` → entities and interfaces
+- `application/` → business logic (services/use-cases)
+- `infra/` → implementations (repositories/providers)
+- `presentation/` → routes and controllers
 
-## 💻 Running the Project Locally
+<!-- ## 💻 Running the Project Locally
 
 ### 1. Clone the repository
 
@@ -122,7 +103,7 @@ cd repository-name
 
 ```bash
 npm install
-# or 
+# or
 pnpm install
 ```
 
@@ -143,7 +124,7 @@ The application will be available at [http://localhost:3000/](http://localhost:3
 npm run dev
 # or
 pnpm dev
-```
+``` -->
 
 ## 📝 Documentation
 
@@ -163,6 +144,9 @@ This project is licensed under the MIT License.
 See the LICENSE file for more details.
 
 ## 👥 Contributors
+
+- Talyslan Canabarro – Developer
+- Luis Fernandes – Product Owner
 
 This template was created by [Talyslan Canabarro](https://github.com/Talyslan)
 
