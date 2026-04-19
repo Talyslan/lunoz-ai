@@ -1,4 +1,4 @@
-# Documentation Template
+# Lunoz
 
 ![Project Banner](/public/docs/banner.png)
 
@@ -16,7 +16,7 @@ Instead of using spreadsheets or complex apps, users can send messages like:
 - [Why This Project Exists](#-why-this-project-exists)
 - [Tech Stack](#️-tech-stack)
 - [Project Architecture](#-project-architecture)
-- [Running the Project Locally](#-running-the-project-locally)
+<!-- - [Running the Project Locally](#-running-the-project-locally) -->
 - [Documentation](#-documentation)
 - [License](#-license)
 - [Contributors](#-contributors)
