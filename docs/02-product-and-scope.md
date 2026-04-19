@@ -2,27 +2,23 @@
 
 ## Product Vision
 
-The vision of this project is to deliver a focused and intuitive solution that solves a real problem while keeping the user experience simple, efficient, and reliable.
-
-The product aims to balance usability and technical robustness, allowing it to scale without losing clarity or purpose.
+To make financial tracking effortless by integrating it into the user’s natural communication flow, allowing people to manage their finances as easily as sending a message.
 
 ## Project Objectives
 
 The main objectives of this project are:
 
-- Clearly solve the identified problem
-- Provide a simple and intuitive user experience
-- Maintain a clean and scalable codebase
-- Serve as a solid foundation for future features
+- Validate user adoption of WhatsApp-based financial tracking
+- Enable fast and simple expense/income recording via messages
+- Build a reliable and scalable backend for message processing
+- Reduce friction compared to traditional financial tools
 
 ## Target Audience
 
 This product is intended for:
 
-- Developers
-- Students
-- Freelancers
-- Professionals seeking better organization and productivity
+- Young adults and adults with income who want better financial control
+- Users who prefer simple, fast, and low-effort solutions over complex tools
 
 ## Functional Scope
 
@@ -30,25 +26,26 @@ This product is intended for:
 
 The system allows users to:
 
-- Create, update, and delete items (e.g., tasks, records, entities)
-- Organize items using different visualization modes
-- Track progress and status
-- Access the application through a responsive interface
+- Send messages via WhatsApp to record expenses and income
+- Automatically process and structure financial data
+- Receive confirmation or basic feedback after each action
+- Store and retrieve financial records
 
 ### Out of Scope
 
 The system does **not** include:
 
-- Financial or billing features
-- Team collaboration or multi-user permissions (initial version)
-- Advanced analytics or reporting
-- Third-party marketplace integrations
+- Advanced dashboards or complex data visualization (initially)
+- Deep financial analysis or forecasting
+- Multiple integrations beyond WhatsApp (in MVP)
+- High levels of customization or user configuration
 
 ## System Modules
 
 At a high level, the system is divided into the following modules:
 
-- **Authentication** – user registration, login, and access control
-- **Core Module** – main business logic and data handling
-- **Visualization** – list view, Kanban board, or other representations
-- **Settings** – user preferences and configuration
+- Messaging Integration (WhatsApp / Evolution API)
+- Message Processing (parsing + intent recognition)
+- Financial Service (business logic and rules)
+- Data Storage (database layer)
+- AI Integration (natural language understanding)

@@ -2,40 +2,25 @@
 
 ## High-Level Architecture
 
-The system is designed as a modular, scalable web application with a clear separation of concerns:
+The system is designed as a **modular monolith**, enabling scalability while maintaining clear separation of concerns:
 
-- **Frontend** – Handles UI and user interactions
-- **Backend** – Provides API endpoints, business logic, and data management
+- **Backend** – Handles API endpoints, external integrations, business logic, testing, and data processing
 - **Database** – Stores structured data with defined relationships
 - **DevOps/Infrastructure** – Manages deployment, CI/CD, and monitoring
 
-This architecture allows easy expansion of features while maintaining maintainability and performance.
-
----
-
-## Frontend Architecture
-
-- Built with modern JavaScript frameworks/libraries
-- Component-based structure for reusability
-- State management for global data
-- Responsive design for desktop and mobile
-- Interaction with backend via REST/GraphQL APIs
-
----
+This architecture allows the system to evolve incrementally without sacrificing maintainability or performance.
 
 ## Backend Architecture
 
-- Handles all business logic and data processing
-- Provides secure API endpoints
-- Manages authentication and authorization
-- Supports database operations (CRUD)
-- Can scale horizontally if needed
+- Centralizes all business logic and domain rules
+- Exposes secure API endpoints (REST)
+- Handles integrations (WhatsApp, AI providers, etc.)
+- Manages database operations (CRUD)
+- Supports horizontal scaling if needed
 
 ## Project Structure
 
-A recommended folder layout:
-
-> Adapt folder names based on your tech stack and project type.
+A **domain-driven, modular structure** where each feature is isolated and self-contained.
 
 ---
 
@@ -43,43 +28,62 @@ A recommended folder layout:
 
 ```bash
 /
-/src
-├─ /components → Reusable UI components
-├─ /pages → Application views/screens
-├─ /services → API calls and business logic
-├─ /store → State management
-└─ /utils → Utility functions
-
-/docs → Project documentation
-/prisma (or migrations) → Database models and migrations
-/public → Static assets
-/README.md → Project overview and instructions
-/LICENSE → MIT license
-.github → GitHub workflows and templates
+├─/src
+│ ├─/modules                 # Domain-based modules (feature-driven)
+│ │ ├─/whatsapp              # WhatsApp integration and message handling
+│ │ ├─/finance               # Financial domain (transactions, logic)
+│ │ ├─/ai                    # AI orchestration and providers
+│ │ └─/...                   # Future modules
+│ │
+│ ├─/shared                  # Shared utilities across modules
+│ │ ├─/errors
+│ │ ├─/utils
+│ │
+│ ├─/infra                   # Infrastructure layer (technical concerns)
+│ │ ├─/logging
+│ │ ├─/database
+│ │
+│ ├─/config                  # Application configuration
+│ │ └─ env.ts
+│ │
+│ └─ server.ts               # Application entry point
+│
+├─/docs                      # Project documentation
+├─/specs                     # Project rules references to coding agents and tasks
+├─/prisma                    # Database models and migrations
+├─/public                    # Static assets
+├─/README.md                 # Project overview and instructions
+├─/CONTRIBUTING.md           # Project contributing and instructions
+├─/AGENTS.md                 # Project rules to coding agents
+├─/LICENSE                   # MIT license
+├─/.github                   # GitHub workflows and templates
 ```
 
-### Frontend
+## Each module can optionally include
 
-- Framework / Library (e.g., React, Vue, Angular)
-- State Management (e.g., Redux, Zustand, Pinia)
-- Styling (e.g., Tailwind, CSS Modules, Styled Components)
-- Routing / Navigation
+- domain/ → entities, interfaces, value objects
+- application/ → use cases / services
+- infra/ → implementations (repositories, providers)
+- presentation/ → routes, controllers, validation
 
 ### Backend
 
-- Runtime / Framework (e.g., Node.js, NestJS, Express, Django)
-- Database ORM / Query Layer (e.g., Prisma, Sequelize, TypeORM)
-- Authentication / Authorization (JWT, OAuth)
-- API layer (REST / GraphQL)
+- Runtime: Node.js with Typescript
+- Framework: Fastify
+- ORM: Prisma
+- API: REST
+- Testing: Vitest
 
 ### DevOps
 
-- CI/CD (GitHub Actions, GitLab CI, or others)
-- Deployment (Vercel, Netlify, AWS, GCP)
-- Monitoring / Logging (Sentry, LogRocket, Prometheus)
+- CI/CD: GitHub Actions
+- Deployment: VPS with Docker
+- Monitoring: Sentry
 
-### UI/UX
+### Good Practices
 
-- Component libraries (e.g., shadcn/ui, Material UI)
-- Prototyping tools (Figma, Adobe XD)
-- Design system (colors, typography, spacing)
+- Pre-commit hooks: Lefthook
+- Test coverage: Minimum 75%
+- Code quality: Clean code principles, meaningful naming, and consistent folder structure
+- Architecture: Modular design with clear boundaries and separation of concerns
+- Formatting: Prettier + Eslint
