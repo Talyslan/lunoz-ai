@@ -13,7 +13,7 @@ export async function HealthRoute(app: FastifyInstance) {
         url: "/",
         schema: {
             description: "API is Working",
-            tags: ["API Working"],
+            tags: ["Health"],
             response: IndexSchemaResponse,
         },
         handler: () => controller.getIndexMessage(),
@@ -28,5 +28,16 @@ export async function HealthRoute(app: FastifyInstance) {
             response: HealthSchemaResponse,
         },
         handler: () => controller.getHealthCheck(),
+    });
+
+    zapp.route({
+       method: "GET",
+        url: "/swagger.json",
+        schema: {
+            hide: true
+        },
+        handler: async () => {
+            return app.swagger()
+        }
     });
 }

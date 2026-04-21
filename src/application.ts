@@ -1,5 +1,5 @@
 import fastifySwagger from "@fastify/swagger";
-import fastifySwaggerUI from "@fastify/swagger-ui";
+import fastifyApiReference from "@scalar/fastify-api-reference";
 import Fastify, { type FastifyInstance } from "fastify";
 import {
     jsonSchemaTransform,
@@ -43,9 +43,9 @@ export class Application {
         await this.app.register(fastifySwagger, {
             openapi: {
                 info: {
-                    title: "Forgeon API",
+                    title: "Lunoz API",
                     description:
-                        "AI-powered web application for generating and managing personalized workout plans for athletes and trainers.",
+                        "API documentation for Lunoz, a platform for AI whatsapp agents and tools.",
                     version: "1.0.0",
                 },
                 servers: [
@@ -58,8 +58,22 @@ export class Application {
             transform: jsonSchemaTransform,
         });
 
-        await this.app.register(fastifySwaggerUI, {
+        await this.app.register(fastifyApiReference, {
             routePrefix: "/docs",
+            configuration: {
+                sources: [
+                    {
+                        title: "Lunoz API",
+                        slug: "lunoz-api",
+                        url: "/swagger.json",
+                    },
+                    {
+                        title: "Auth API",
+                        slug: "auth-api",
+                        url: "/api/auth/open-api/generate-schema",
+                    },
+                ],
+            },
         });
     }
 
