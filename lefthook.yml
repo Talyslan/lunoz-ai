@@ -6,6 +6,11 @@ pre-commit:
         typecheck:
             run: pnpm run typecheck
 
+pre-push:
+    commands:
+        test-coverage:
+            run: pnpm run test:coverage
+
 commit-msg:
     commands:
         conventional-commit:
