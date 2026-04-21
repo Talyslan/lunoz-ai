@@ -1,6 +1,6 @@
 import app from "./application.js";
 import { env } from "./config/env.js";
-import { log } from "./shared/utils/log.js";
+import { log } from "./infra/logging/Logger.js";
 
 const PORT = env.PORT;
 
