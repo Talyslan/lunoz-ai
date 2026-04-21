@@ -2,8 +2,9 @@
     "name": "lunoz-ai",
     "version": "1.0.0",
     "description": "Lunoz AI is a cutting-edge artificial intelligence platform designed to revolutionize the way businesses and individuals interact with technology. With its advanced machine learning algorithms and natural language processing capabilities, Lunoz AI offers a wide range of applications, from virtual assistants and chatbots to predictive analytics and personalized recommendations. Whether you're looking to enhance customer service, automate tasks, or gain insights from data, Lunoz AI provides the tools and resources you need to unlock the full potential of artificial intelligence.",
+    "type": "module",
     "scripts": {
-        "dev": "tsx watch src/index.ts",
+        "dev": "tsx --watch src/server.ts",
         "lint": "eslint .",
         "typecheck": "tsc --noEmit"
     },
@@ -19,6 +20,7 @@
         "@commitlint/config-conventional": "^20.5.0",
         "@eslint/js": "^10.0.1",
         "@types/node": "^25.6.0",
+        "dotenv": "^17.4.2",
         "eslint": "^10.2.1",
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-simple-import-sort": "^13.0.0",
@@ -28,5 +30,11 @@
         "tsx": "^4.21.0",
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.58.2"
+    },
+    "dependencies": {
+        "chalk": "^5.6.2",
+        "fastify": "^5.8.5",
+        "fastify-type-provider-zod": "^6.1.0",
+        "zod": "^4.3.6"
     }
 }
