@@ -7,6 +7,12 @@ build/
 
 # env
 .env
+.env.*
+
+# keep example env files
+!.env.example
+!.env.evolution.example
+
 
 # logs
 *.log
